@@ -15,6 +15,10 @@ on:
       package:
         type: boolean
         default: false
+      # Branch, tag or SHA to build; empty builds the ref that triggered the run.
+      ref:
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -31,6 +35,8 @@ jobs:
       - name: Long paths
         run: git config --global core.longpaths true
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.ref }}
       # hashFiles only exists inside steps.
       - name: Cache keys
         shell: bash

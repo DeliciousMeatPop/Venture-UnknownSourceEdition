@@ -16,6 +16,10 @@ on:
       package:
         type: boolean
         default: false
+      # Branch, tag or SHA to build; empty builds the ref that triggered the run.
+      ref:
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -36,6 +40,8 @@ jobs:
       - name: Free disk space
         run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.ref }}
       # hashFiles and the runner context only exist inside steps.
       - name: Cache keys
         run: |
