@@ -382,6 +382,10 @@ void report_device_fault(Scope scope, GuestAddr handle, const char* name) {
   }
   report_breadcrumbs(device, scope == Scope::queue ? native_queue(g2h<VkQueue_T>(handle)) : VK_NULL_HANDLE);
   report_device_fault_info(device);
+  if (!breadcrumbs_enabled())
+    log::warn("vulkan-fault",
+              "{} only observed the loss; the call that hung the GPU is unknown. Re-run with "
+              "VENTURE_VULKAN_BREADCRUMBS=1 to record which draw or dispatch was in flight.", name);
   // The loss is reported asynchronously to the call that observed it, but
   // that call's guest frames, and every guest thread's, show which engine
   // thread submitted or waited and what it was doing.
